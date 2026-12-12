@@ -1,39 +1,7 @@
 <!-- 1. Сначала ставим контейнер уведомлений и ng-template (самая верхняя строка) -->
-<div class="toast-container">
-  @for (msg of messageService.getMessages(); track msg.id) {
-    <ng-container
-      *ngTemplateOutlet="messageTemplate; context: { $implicit: msg }"
-    ></ng-container>
-  }
-</div>
-
-<ng-template #messageTemplate let-message>
-  <div class="toast" [ngClass]="'toast--' + message.title.toLowerCase()">
-    <div class="toast__icon">
-      @if (message.title === MessageType.Success) { ✓ }
-      @else if (message.title === MessageType.Info) { i }
-      @else if (message.title === MessageType.Warn) { ! }
-      @else { ✕ }
-    </div>
-
-    <div class="toast__content">
-      <div class="toast__title">{{ message.title }}</div>
-      <div class="toast__text">{{ message.text }}</div>
-    </div>
-
-    <button
-      type="button"
-      class="toast__close"
-      (click)="messageService.closeMessage(message.id)"
-      aria-label="Закрыть"
-    >
-      &times;
-    </button>
-  </div>
-</ng-template>
-
-
-
+<app-message></app-message>
+<app-loader></app-loader>
+  
 @if (isLoading) {
   <!-- Пункт 8: Искусственная загрузка страницы (2 секунды) -->
   <div class="loader-screen">
@@ -55,13 +23,10 @@
         </a>
 
         <nav class="nav">
-          <a href="#" class="nav__link">Главная</a>
-          <a href="#" class="nav__link">Про гида</a>
-          <a href="#" class="nav__link">Программа тура</a>
-          <a href="#" class="nav__link">Стоимость</a>
-          <a href="#" class="nav__link">Блог</a>
-          <a href="#" class="nav__link">Контакты</a>
+          <a routerLink="/" class="nav__link">Главная</a>
+          <a routerLink="/users" class="nav__link">Пользователи</a>
         </nav>
+
 
         <!-- Пункты 4, 5, 6: Виджеты в шапке -->
         <div class="header-widgets">
@@ -94,6 +59,11 @@
          
         <button type="button" class="btn btn--white" (click)="messageService.addMessage('Заявка на консультацию принята!', MessageType.Success)">Консультация</button>
       </header>
+
+      <!-- Контент Hero показываем только на главной странице -->
+      @if (router.url !== '/users') {
+      <!-- ... весь ваш контент Hero (заголовок, форма поиска и т.д.) ... -->
+      }
 
       <!-- Первый блок (контент и форма) -->
       <div class="hero__content">
@@ -167,6 +137,14 @@
       </div>
     </div>
   </section>
+
+  @if (router.url === '/users') {
+    <!-- Здесь отобразится UsersComponent при переходе на /users -->
+    <router-outlet></router-outlet>
+  } @else {
+    <!-- Здесь идут все остальные секции главной страницы (О походе, Программа тура, Популярные направления, Блог, Подвал и т.д.) -->
+    
+  
 
   <!-- =========================================
        2. Блок "О нашем походе"
@@ -417,5 +395,5 @@
       </div>
     </div>
   </footer>
-
+  }
 } 

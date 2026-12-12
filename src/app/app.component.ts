@@ -6,7 +6,9 @@ import { Collection } from './collection';
 import { MessageType } from '../enums/MessageType';
 import { StorageService } from './services/storage.service';
 import { MessageService } from './services/message.service';
-
+import { MessageComponent } from './components/message/message.component';
+import { LoaderComponent } from './components/loader/loader.component';
+import { Router, RouterModule } from '@angular/router';
 
 interface Tour {
   id: number;
@@ -38,13 +40,14 @@ interface PopularTour {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule, MessageComponent, LoaderComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-
-
 export class AppComponent implements OnInit, OnDestroy {
+
+
+
   // === 1. PUBLIC СВОЙСТВА ===
   public readonly MessageType = MessageType; 
 
@@ -127,7 +130,7 @@ export class AppComponent implements OnInit, OnDestroy {
   public liveText: string = '';
 
   // Пункт 8: Искусственная загрузка страницы
-  public isLoading: boolean = true;
+  public isLoading: boolean = false;
 
   // Пункт 1: Массив для @for
   public programFeatures: ProgramFeature[] = [
@@ -157,7 +160,8 @@ export class AppComponent implements OnInit, OnDestroy {
   // === 3. КОНСТРУКТОР И МЕТОДЫ ЖИЗНЕННОГО ЦИКЛА ===
   constructor(
     private storageService: StorageService,
-    public messageService: MessageService
+    public messageService: MessageService,
+    public router: Router
   ) {
     this.saveLastVisitDate();
     this.incrementVisitCount();

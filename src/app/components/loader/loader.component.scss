@@ -1,0 +1,32 @@
+/*Стили для затемнения экрана, блокировки кликов 
+(pointer-events: all, position: fixed, высокий z-index) 
+и вращающегося спиннера по центру:*/
+
+
+.loader-overlay {
+  position: fixed;
+  inset: 0; // растягивает на весь экран (top: 0; right: 0; bottom: 0; left: 0)
+  background-color: rgba(0, 0, 0, 0.55); // затемнённый фон
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; // поверх всех элементов сайта
+  pointer-events: all; // перехватывает и блокирует все клики по интерфейсу
+  overflow: hidden;
+  touch-action: none; // блокирует прокрутку на сенсорных экранах
+}
+
+.loader-spinner {
+  width: 56px;
+  height: 56px;
+  border: 6px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
