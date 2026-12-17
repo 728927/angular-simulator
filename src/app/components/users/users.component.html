@@ -1,42 +1,21 @@
+
+
 <section class="users-section">
   <div class="container">
+    <app-user-create (createUser)="onCreateUser($event)" />
+    
     <h1 class="users-title">Список Пользователей</h1>
 
-    @if (users$ | async; as users) {
+    <app-users-filter (filterChange)="onFilterChange($event)" />
+
+    @if (filteredUsers$ | async; as users) {
       @if (users.length > 0) {
-        <div class="users-grid">
-          @for (user of users; track user.id) {
-            <article class="user-card">
-              <header class="user-card__header">
-                <h2 class="user-card__name">{{ user.name }}</h2>
-                <span class="user-card__id">ID: {{ user.id }}</span>
-              </header>
-
-              <div class="user-card__body">
-                <div class="user-card__group">
-                  <p><strong>Username:</strong> {{ user.username }}</p>
-                  <p><strong>Email:</strong> {{ user.email }}</p>
-                  <p><strong>Phone:</strong> {{ user.phone }}</p>
-                  <p><strong>Website:</strong> {{ user.website }}</p>
-                </div>
-
-                <div class="user-card__group">
-                  <h3 class="user-card__subtitle">Адрес</h3>
-                  <p><strong>Город:</strong> {{ user.address.city }}</p>
-                  <p><strong>Улица:</strong> {{ user.address.street }}</p>
-                  <p><strong>Квартира / офис:</strong> {{ user.address.suite }}</p>
-                  <p><strong>Индекс:</strong> {{ user.address.zipcode }}</p>
-                  <p><strong>Гео:</strong> {{ user.address.geo.lat }}, {{ user.address.geo.lng }}</p>
-                </div>
-
-                <div class="user-card__group">
-                  <h3 class="user-card__subtitle">Компания</h3>
-                  <p><strong>Название:</strong> {{ user.company.name }}</p>
-                  <p><strong>Слоган:</strong> {{ user.company.catchPhrase }}</p>
-                  <p><strong>Направление (BS):</strong> {{ user.company.bs }}</p>
-                </div>
-              </div>
-            </article>
+        <div class="users-grid">      
+          @for (user of users; track user.id) {            
+            <app-user-card 
+            [user]="user" 
+            (deleteUser)="onDeleteUser($event)"
+            />
           }
         </div>
       } @else {

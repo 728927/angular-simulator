@@ -1,0 +1,93 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-create-form">
+  <h2>Добавить пользователя</h2>
+
+  <div class="form-section">
+    <h3>Основные данные</h3>
+
+    <div class="form-field">
+      <label for="create-name">Имя *</label>
+      <input id="create-name" type="text" formControlName="name" placeholder="Иван Иванов" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-username">Username *</label>
+      <input id="create-username" type="text" formControlName="username" placeholder="ivan_dev" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-email">Email *</label>
+      <input id="create-email" type="email" formControlName="email" placeholder="ivan@example.com" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-phone">Телефон *</label>
+      <input id="create-phone" type="text" formControlName="phone" placeholder="+7 999 123-45-67" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-website">Сайт</label>
+      <input id="create-website" type="text" formControlName="website" placeholder="example.com" />
+    </div>
+  </div>
+
+  <div formGroupName="address" class="form-section">
+    <h3>Адрес</h3>
+
+    <div class="form-field">
+      <label for="create-city">Город *</label>
+      <input id="create-city" type="text" formControlName="city" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-street">Улица *</label>
+      <input id="create-street" type="text" formControlName="street" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-suite">Квартира / офис</label>
+      <input id="create-suite" type="text" formControlName="suite" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-zipcode">Индекс *</label>
+      <input id="create-zipcode" type="text" formControlName="zipcode" />
+    </div>
+
+    <div formGroupName="geo" class="form-subsection">
+      <h4>Геопозиция</h4>
+      <div class="form-field">
+        <label for="create-lat">Широта (lat) *</label>
+        <input id="create-lat" type="text" formControlName="lat" />
+      </div>
+
+      <div class="form-field">
+        <label for="create-lng">Долгота (lng) *</label>
+        <input id="create-lng" type="text" formControlName="lng" />
+      </div>
+    </div>
+  </div>
+
+  <div formGroupName="company" class="form-section">
+    <h3>Компания</h3>
+
+    <div class="form-field">
+      <label for="create-company-name">Название компании *</label>
+      <input id="create-company-name" type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-catchphrase">Слоган</label>
+      <input id="create-catchphrase" type="text" formControlName="catchPhrase" />
+    </div>
+
+    <div class="form-field">
+      <label for="create-bs">Направление (BS)</label>
+      <input id="create-bs" type="text" formControlName="bs" />
+    </div>
+  </div>
+
+  <button id="create-submit-btn" type="submit" [disabled]="userForm.invalid">
+    Создать пользователя
+  </button>
+</form>
+
