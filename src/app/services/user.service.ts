@@ -5,32 +5,44 @@ import { User } from '../interfaces/user.interface';
 import { UserApiService } from './user-api.service';
 import { LoaderService } from './loader.service';
 import { MessageService } from './message.service';
+import { StorageService } from './storage.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
+  private readonly STORAGE_KEY = 'users';
+
   private usersSubject = new BehaviorSubject<User[]>([]);
   public users$: Observable<User[]> = this.usersSubject.asObservable();
 
   constructor(
     private userApiService: UserApiService,
     private loaderService: LoaderService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private storageService: StorageService
   ) {}
 
-  // Устанавливает значение в поток
+  // Устанавливает значение в поток и синхронизирует с LocalStorage
   public setUsers(users: User[]): void {
     this.usersSubject.next(users);
+    this.storageService.setItem<User[]>(this.STORAGE_KEY, users);
   }
 
-  // Позволяет доставать значения из потока (текущий массив или поток — при необходимости)
+  // Возвращает поток пользователей
   public getUsers(): Observable<User[]> {
     return this.users$;
   }
 
-  // Делает запрос, управляет лоадером, обрабатывает ошибки и обновляет поток
+  // Сначала проверяет LocalStorage; если там пусто — запрашивает с сервера
   public loadUsers(): Observable<User[]> {
+    const savedUsers = this.storageService.getItem<User[]>(this.STORAGE_KEY);
+
+    if (savedUsers && savedUsers.length > 0) {
+      this.usersSubject.next(savedUsers);
+      return of(savedUsers);
+    }
+
     this.loaderService.showLoader();
 
     return this.userApiService.getUsers().pipe(
@@ -47,5 +59,18 @@ export class UserService {
         this.loaderService.hideLoader();
       })
     );
+  }
+
+  // Добавляет нового пользователя и обновляет поток + LocalStorage
+  public addUser(user: User): void {
+    const currentUsers = this.usersSubject.getValue();
+    this.setUsers([user, ...currentUsers]);
+  }
+
+  // Удаляет пользователя по id и обновляет поток + LocalStorage
+  public deleteUser(id: number): void {
+    const currentUsers = this.usersSubject.getValue();
+    const updatedUsers = currentUsers.filter((user) => user.id !== id);
+    this.setUsers(updatedUsers);
   }
 }
