@@ -1,10 +1,11 @@
 <div class="toast-container">
-  @for (msg of messageService.getMessages(); track msg.id) {
+  @for (msg of messages$ | async; track msg.id) {
     <ng-container
       *ngTemplateOutlet="messageTemplate; context: { $implicit: msg }"
     ></ng-container>
   }
 </div>
+
 <ng-template #messageTemplate let-message>
   <div class="toast" [ngClass]="'toast--' + message.title.toLowerCase()">
     <div class="toast__icon">
@@ -13,15 +14,18 @@
       @else if (message.title === MessageType.Warn) { ! }
       @else { ✕ }
     </div>
+
     <div class="toast__content">
       <div class="toast__title">{{ message.title }}</div>
       <div class="toast__text">{{ message.text }}</div>
     </div>
+
     <button
       type="button"
       class="toast__close"
-      (click)="messageService.closeMessage(message.id)"
-      aria-label="Закрыть"    >
+      (click)="closeMessage(message.id)"
+      aria-label="Закрыть"
+    >
       &times;
     </button>
   </div>

@@ -1,38 +1,50 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { MessageType } from '../../enums/MessageType';
 
-export interface Message {
+export interface ToastMessage {
   id: number;
   title: MessageType;
   text: string;
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MessageService {
-  private messages: Message[] = [];
-  private nextId: number = 1;
+  private messagesSubject = new BehaviorSubject<ToastMessage[]>([]);
+  public messages$: Observable<ToastMessage[]> =
+    this.messagesSubject.asObservable();
 
-  public getMessages(): Message[] {
-    return this.messages;
+  public showSuccess(text: string): void {
+    this.addMessage(text, MessageType.Success);
   }
 
-  private addMessage(text: string, title: MessageType = MessageType.Info): void {
-    const id = this.nextId++;
-    const newMessage: Message = { id, title, text };
+  public showError(text: string): void {
+    this.addMessage(text, MessageType.Error);
+  }
 
-    // Новое сообщение всегда добавляется первым сверху
-    this.messages.unshift(newMessage);
+  public showInfo(text: string): void {
+    this.addMessage(text, MessageType.Info);
+  }
 
-    // Автоматическое скрытие через 5 секунд
-    setTimeout(() => {
-      this.closeMessage(id);
-    }, 5000);
+  public showWarning(text: string): void {
+    this.addMessage(text, MessageType.Warn);
   }
 
   public closeMessage(id: number): void {
-    this.messages = this.messages.filter((msg) => msg.id !== id);
+    const current = this.messagesSubject.getValue();
+    this.messagesSubject.next(current.filter((msg) => msg.id !== id));
+  }
+
+  public addMessage(text: string, title: MessageType): void {
+    const id = Date.now() + Math.random();
+    const current = this.messagesSubject.getValue();
+    this.messagesSubject.next([...current, { id, title, text }]);
+
+    setTimeout(() => {
+      this.closeMessage(id);
+    }, 5000);
   }
 
 
