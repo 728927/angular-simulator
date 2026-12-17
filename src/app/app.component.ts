@@ -1,9 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // Обязательно для [(ngModel)]
-import { Color } from '../enums/Color';
-import { Collection } from './collection';
-import { MessageType } from '../enums/MessageType';
+import { Component, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { StorageService } from './services/storage.service';
 import { MessageService } from './services/message.service';
 import { MessageComponent } from './components/message/message.component';
@@ -165,68 +161,18 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {
     this.saveLastVisitDate();
     this.incrementVisitCount();
-  } 
+  }
 
   public ngOnInit(): void {
-    this.startClock();
     this.startFakeLoader();
   }
 
-  public ngOnDestroy(): void {
-    if (this.timerId) {
-      clearInterval(this.timerId);
-    }
-  }
-
-  // === 4. PUBLIC МЕТОДЫ ===
-  // Пункт 2: Проверка, заполнены ли все поля формы
-  public isSearchFormInvalid(): boolean {
-    return !this.selectedLocation || !this.selectedDate || !this.selectedParticipants;
-  }
-
-  // Пункт 5: Увеличение и уменьшение счётчика
-  public incrementCounter(): void {
-    this.clickCount++;
-  }
-
-  public decrementCounter(): void {
-    if (this.clickCount > 0) {
-      this.clickCount--;
-    }
-  }
-
-  // Пункт 6: Переключение режима в шапке
-  public toggleHeaderWidget(): void {
-    this.showTimer = !this.showTimer;
-  }
-
-  // Из ДЗ-17: Проверка основного цвета
-  public isPrimaryColor(color: Color): boolean {
-    const primaryColors = [Color.Red, Color.Green, Color.Blue];
-    return primaryColors.includes(color);
-  }
-
-  // === 5. PRIVATE МЕТОДЫ ===
-  // Пункт 4: Запуск часов
-  private startClock(): void {
-    this.updateTime();
-    this.timerId = setInterval(() => {
-      this.updateTime();
-    }, 1000);
-  }
-
-  private updateTime(): void {
-    this.currentDateTime = new Date().toLocaleString('ru-RU');
-  }
-
-  // Пункт 8: Искусственная загрузка 2 секунды
   private startFakeLoader(): void {
     setTimeout(() => {
       this.isLoading = false;
     }, 2000);
   }
 
-  // Из ДЗ-17: Сохранение в localStorage
   private saveLastVisitDate(): void {
     const currentDate = new Date().toLocaleString();
     localStorage.setItem('lastVisitDate', currentDate);

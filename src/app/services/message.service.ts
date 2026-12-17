@@ -46,4 +46,21 @@ export class MessageService {
       this.closeMessage(id);
     }, 5000);
   }
+
+
+  public showWarn(text: string): void {
+    this.addMessage(text, MessageType.Warn);
+  }
+
+  public showError(text: string): void {
+    this.addMessage(text, MessageType.Error);
+  }
+
+  public showSuccess(text: string): void {
+    this.addMessage(text, MessageType.Success);
+  }
+
+  public showInfo(text: string): void {
+    this.addMessage(text, MessageType.Info);
+  }
 }
